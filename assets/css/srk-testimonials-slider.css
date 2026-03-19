@@ -1,0 +1,159 @@
+.srk-tst-wrap{
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  --srk-tst-speed: 600ms;
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.srk-tst-track{
+  position: relative;
+  overflow: hidden;
+  min-height: 520px; /* prevent layout collapse when slides are absolute */
+}
+
+/* Slides are stacked for fade */
+.srk-tst-slide{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--srk-tst-speed) ease, visibility var(--srk-tst-speed) ease;
+  min-height: 520px;
+}
+
+.srk-tst-slide.is-active{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Left image block */
+.srk-tst-left{
+  width: 65%;
+  min-height: 520px;
+}
+
+.srk-tst-left img{
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right floating panel */
+.srk-tst-right{
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 45%;
+  background: #181818;
+  padding: 70px 60px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.srk-tst-date{
+  font-style: italic;
+  margin-bottom: 20px;
+  opacity: 0.75;
+}
+
+.srk-tst-quote{
+  font-size: 22px;
+  line-height: 1.2em;
+  opacity: 0.85;
+}
+
+.srk-tst-name{
+  margin-top: 30px;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Bottom navigation (right aligned) */
+.srk-tst-nav{
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  z-index: 3;
+}
+
+.srk-tst-prev,
+.srk-tst-next{
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 6px 10px;
+  opacity: 0.6;
+}
+
+.srk-tst-prev:hover,
+.srk-tst-next:hover{
+  opacity: 1;
+}
+
+.srk-tst-count{
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* Provide some separation from next section */
+.srk-tst-wrap{ margin-bottom: 40px; }
+
+/* Responsive: stack */
+@media (max-width: 900px){
+  .srk-tst-track{ min-height: 0; }
+
+  .srk-tst-slide{
+    position: relative;
+    min-height: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
+    display: none !important;
+  }
+  .srk-tst-slide.is-active{
+    display: block !important;
+  }
+  .srk-tst-left,
+  .srk-tst-right{
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .srk-tst-right{
+    padding: 35px 25px;
+  }
+
+  .srk-tst-nav{
+    position: static;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .srk-tst-left img{
+    height: auto;
+  }
+  .srk-tst-left {
+    min-height: auto;
+  }
+.srk-tst-left img {
+    border-radius: 5px;
+  }
+}
